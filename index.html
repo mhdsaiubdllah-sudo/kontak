@@ -1,0 +1,337 @@
+<?php
+require_once __DIR__ . '/functions.php';
+include 'public_header.php';
+?>
+
+<style>
+  .section-public {
+    padding: 70px 0;
+    background:
+      radial-gradient(circle at top left, rgba(43,122,61,0.08), transparent 28%),
+      linear-gradient(180deg, #f8fbf8 0%, #eef4ef 100%);
+  }
+
+  .public-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .page-public-head {
+    text-align: center;
+    margin-bottom: 42px;
+  }
+
+  .page-public-head .badge {
+    display: inline-block;
+    padding: 8px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #2b7a3d;
+    background: rgba(43, 122, 61, 0.10);
+    border: 1px solid rgba(43, 122, 61, 0.18);
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+
+  .page-public-head h1 {
+    margin: 0 0 12px;
+    font-size: 2.5rem;
+    line-height: 1.2;
+    color: #163223;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+
+  .page-public-head p {
+    margin: 0 auto;
+    max-width: 760px;
+    color: #5c6c63;
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .public-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1.08fr;
+    gap: 28px;
+  }
+
+  .public-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(221, 232, 223, 0.95);
+    border-radius: 22px;
+    padding: 30px;
+    box-shadow:
+      0 10px 30px rgba(16, 24, 18, 0.06),
+      0 2px 8px rgba(16, 24, 18, 0.04);
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .public-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: linear-gradient(90deg, #2b7a3d, #5cab6a);
+  }
+
+  .public-card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 16px 38px rgba(16, 24, 18, 0.09),
+      0 4px 12px rgba(16, 24, 18, 0.05);
+  }
+
+  .public-card h2 {
+    margin: 0 0 24px;
+    font-size: 1.35rem;
+    color: #1e3a2a;
+    font-weight: 700;
+  }
+
+  .contact-list {
+    display: grid;
+    gap: 16px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px;
+    background: linear-gradient(180deg, #fcfefc 0%, #f5faf6 100%);
+    border: 1px solid #e4eee6;
+    border-radius: 16px;
+    transition: all 0.25s ease;
+  }
+
+  .contact-item:hover {
+    border-color: #cfe2d3;
+    background: #ffffff;
+    transform: translateX(3px);
+  }
+
+  .contact-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #2b7a3d, #4ea863);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    box-shadow: 0 8px 18px rgba(43, 122, 61, 0.20);
+  }
+
+  .contact-text strong {
+    display: block;
+    margin-bottom: 6px;
+    color: #163223;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .contact-text span,
+  .contact-text a {
+    color: #5b695f;
+    font-size: 0.97rem;
+    line-height: 1.7;
+    text-decoration: none;
+    word-break: break-word;
+  }
+
+  .contact-text a:hover {
+    color: #2b7a3d;
+    text-decoration: underline;
+  }
+
+  .maps-embed {
+    overflow: hidden;
+    border-radius: 18px;
+    border: 1px solid #dfe9e2;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.65);
+  }
+
+  .maps-embed iframe {
+    width: 100%;
+    height: 380px;
+    border: 0;
+    display: block;
+  }
+
+  .map-action {
+    margin-top: 20px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn-map {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: all 0.25s ease;
+  }
+
+  .btn-map.primary {
+    background: linear-gradient(135deg, #2b7a3d, #3f9b57);
+    color: #fff;
+    box-shadow: 0 10px 20px rgba(43, 122, 61, 0.24);
+  }
+
+  .btn-map.primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 24px rgba(43, 122, 61, 0.30);
+  }
+
+  .btn-map.secondary {
+    background: #fff;
+    color: #2b7a3d;
+    border: 1px solid #d7e6da;
+  }
+
+  .btn-map.secondary:hover {
+    background: #f7fbf8;
+    border-color: #bfd6c4;
+  }
+
+  .map-note {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: #f7faf7;
+    border: 1px dashed #d4e3d7;
+    color: #617066;
+    font-size: 0.93rem;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 992px) {
+    .public-two-col {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .section-public {
+      padding: 52px 0;
+    }
+
+    .public-card {
+      padding: 22px;
+      border-radius: 18px;
+    }
+
+    .page-public-head h1 {
+      font-size: 2rem;
+    }
+
+    .maps-embed iframe {
+      height: 320px;
+    }
+  }
+</style>
+
+<section class="section-public">
+  <div class="container public-wrap">
+    <div class="page-public-head">
+      <span class="badge">Layanan Informasi Publik</span>
+      <h1>Kontak Dinas Pangan Labuhanbatu</h1>
+      <p>
+        Hubungi Dinas Pangan Kabupaten Labuhanbatu untuk memperoleh informasi layanan,
+        alamat kantor, dan akses lokasi secara cepat dan mudah.
+      </p>
+    </div>
+
+    <div class="public-two-col">
+      <div class="public-card">
+        <h2>Informasi Kontak</h2>
+
+        <div class="contact-list">
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div class="contact-text">
+              <strong>Alamat</strong>
+              <span>Dinas Pangan Kabupaten Labuhanbatu</span>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <div class="contact-text">
+              <strong>Email</strong>
+              <a href="mailto:dinaspangan@labuhanbatukab.go.id">dinaspangan@labuhanbatukab.go.id</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div class="contact-text">
+              <strong>Telepon</strong>
+              <a href="tel:0624123456">(0624) 123456</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">🕒</div>
+            <div class="contact-text">
+              <strong>Jam Operasional</strong>
+              <span>Senin - Jumat, 08.00 - 16.00 WIB</span>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">🗺️</div>
+            <div class="contact-text">
+              <strong>Google Maps</strong>
+              <a href="https://maps.app.goo.gl/eokPKxk68kq2kFWM7" target="_blank" rel="noopener noreferrer">
+                Lihat Lokasi Dinas Pangan Kabupaten Labuhanbatu
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="public-card">
+        <h2>Lokasi Kantor</h2>
+
+        <div class="maps-embed">
+          <iframe
+            src="https://www.google.com/maps?q=Dinas+Pangan+Kabupaten+Labuhanbatu&output=embed"
+            allowfullscreen=""
+            loading="lazy">
+          </iframe>
+        </div>
+
+        <div class="map-action">
+          <a href="https://maps.app.goo.gl/eokPKxk68kq2kFWM7"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="btn-map primary">
+            📍 Buka di Google Maps
+          </a>
+
+          </a>
+        </div>
+
+        <div class="map-note">
+          Silakan gunakan tombol di atas untuk membuka navigasi lokasi secara langsung
+          atau menghubungi layanan Dinas Pangan Kabupaten Labuhanbatu melalui email resmi.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<?php include 'public_footer.php'; ?>
